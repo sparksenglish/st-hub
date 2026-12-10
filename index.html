@@ -2555,7 +2555,7 @@ img.spk16{display:block;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5p
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mf4-row .mf4-mail{background:#2E2809;color:#FFD633}}
 /* PFR readiness summary card (10 Dec) */
 .pfs-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pfs-t{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);border-left:3px solid var(--y13,#F2C21B);padding:2px 0 2px 10px}
+.pfs-t{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
 .pfs-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .pfs-empty{background:var(--y13-t,#FFF6D6);border-color:transparent}
 .pfs-f textarea{min-height:84px}
@@ -2582,6 +2582,19 @@ button.mt1-x:hover{background:var(--surface-3)}
 @media (max-width:640px){.mt1-meta{grid-template-columns:1fr 1fr}.mt1-meta .f:first-child{grid-column:1/-1}
  .mt1-a{grid-template-columns:minmax(0,1fr) 28px;padding:10px;border:1px solid var(--line);border-radius:12px}
  .mt1-a input[id^="ma-w"]{grid-column:1/-1}.mt1-a .mc-seg{grid-column:1/2}.mt1-a input[type=date]{grid-column:1/2}.mt1-a .mt1-x{grid-row:2;grid-column:2}}
+.pfs-top{display:flex;gap:10px;align-items:flex-start}
+.pfs-pill{display:inline-flex;align-items:center;flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pfs-pill.ready{background:var(--green-50);color:var(--green-700)}
+.pfs-pill.almost{background:#FFF1C7;color:#6B5200}
+.pfs-pill.support{background:var(--red-50);color:#A33434}
+.pfs-f{gap:6px}
+.pfs-seg{align-self:flex-start}
+.pfs-lvd{margin:0}
+.pfs-l{margin-top:6px;font-weight:600}
+.pfs-exs{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.pfs-ex{text-align:left;font:inherit;font-size:13.5px;line-height:1.4;border:1px dashed var(--line-2);background:var(--surface-2);border-radius:10px;padding:7px 10px;color:var(--ink-2);cursor:pointer}
+.pfs-ex:hover{border-color:var(--green);color:var(--ink);background:var(--green-50)}
+@media (max-width:600px){.pfs-top{flex-direction:column;gap:6px}}
 
 /* Ask L&D (aq-*) */
 .aq-steps{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
@@ -2821,6 +2834,8 @@ h3.th{font-size:clamp(16px,1.5vw,18px)}
 
 /* --- Activity Bank on phones: filters stay hidden until "Filters" is tapped (they covered the cards) --- */
 @media (max-width:900px){.filters:not(.open){display:none}.filters.open{position:static;max-height:none}}
+/* score tiles: the number is always in the middle (the big overall tile was a flex column) */
+.mp-s,.mp-ovr > .mp-s{display:inline-grid;place-items:center;line-height:1}
 
 </style>
 </head>
