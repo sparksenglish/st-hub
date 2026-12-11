@@ -3106,7 +3106,86 @@ body{font-size:15px;line-height:1.55}
 .card .card{box-shadow:none;background:var(--pl-inset)}
 .eb13{border-color:var(--pl-line);border-radius:14px}
 
-:root{--hub-css:"7d1fc1dcea"}
+/* =================== Bold & clear (11 Dec, round 3) ===================
+   The look of the mentee Overview everywhere: dark Sparks green panels with white text and yellow
+   numbers, yellow highlight boxes, and bigger titles. */
+:root{--bd-g:#1D4F35;--bd-g2:#2C6B48;--bd-y:#F2C21B;--bd-yt:#FFF3C4}
+.card13 h3{font-size:18px}
+.sech13 h2,#view .sech13 h2,.sec-h h2{font-size:clamp(19px,1.8vw,22px)}
+.small{font-size:14.5px}
+
+/* Guide sections (accordions): a numbered yellow tile, a bold title; open = dark green header */
+#view{counter-reset:mpg}
+.mp-g{counter-increment:mpg;border-radius:18px}
+.mp-g summary{font-size:17px;font-weight:700;padding:16px 20px;gap:14px;transition:background .15s}
+.mp-g summary::before{content:counter(mpg);flex:none;width:36px;height:36px;border-radius:11px;background:var(--bd-y);color:#2A2300;display:grid;place-items:center;font-size:16px;font-weight:800}
+.mp-g summary:hover{background:var(--pl-inset)}
+.mp-g[open] summary{background:var(--bd-g);color:#fff;border-bottom:0}
+.mp-g[open] summary .tag,.mp-g[open] summary [class*="tag"]{filter:none}
+.mp-g summary::after{background-color:var(--bd-yt);border-color:transparent}
+.mp-g[open] summary::after{background-color:#fff}
+.mp-g .mp-gb{padding:18px 20px 22px}
+
+/* the six steps: dark-green tiles with yellow numbers */
+.mp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 14px}
+@media (max-width:760px){.mp-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:420px){.mp-steps{grid-template-columns:minmax(0,1fr)}}
+.mp-steps li{background:var(--bd-g);color:#fff;border:0;border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:600;white-space:normal;gap:10px;line-height:1.3}
+.mp-steps b{width:30px;height:30px;font-size:14px;font-weight:800;color:#2A2300;flex:none}
+
+/* methods: one card each, the name in green, "Use it for" in a yellow box */
+.mp-ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mp-ml li,.mp-ml li:first-child{border:1px solid var(--pl-line);border-top:5px solid var(--bd-y);border-radius:14px;padding:14px 16px;background:var(--surface);gap:6px}
+.mp-ml b{font-size:16.5px;color:var(--bd-g);font-weight:700}
+.mp-ml span{font-size:14.5px;line-height:1.5}
+.mp-ml .mp-use{margin-top:auto;background:var(--bd-yt);color:#3D3000;border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:500}
+
+/* idea / activity boxes: a yellow edge and a green title */
+.eb13:not(.num){border:1px solid var(--pl-line);border-left:5px solid var(--bd-y);background:var(--surface);padding:13px 15px}
+.eb13:not(.num) b{font-size:16px;color:var(--bd-g)}
+.eb13:not(.num) p{font-size:14.5px}
+/* examples: each column gets a dark-green title bar */
+.ex13>div{background:var(--pl-inset);border-radius:14px;overflow:hidden;padding:0 16px 14px}
+.ex13>div>h3{margin:0 -16px 12px;padding:11px 16px;background:var(--bd-g);color:#fff;font-size:16px}
+.chn13 span{font-size:14.5px}
+
+/* step strips ("1 Tap a mentee …"): a dark-green bar, yellow numbers */
+.mc-how li{background:var(--bd-g);border:0;color:#fff;font-weight:500}
+.mc-how li a{color:var(--bd-y)}
+.mc-how li::before{background:var(--bd-y);color:#2A2300;font-weight:800}
+
+/* callouts and notes: a strong left edge */
+.callout,.callout13{border:0;border-left:6px solid var(--green,#3DAF55);border-radius:14px;background:var(--green-50)}
+.callout.warn,.callout13.warn{border-left-color:var(--bd-y);background:var(--bd-yt)}
+.callout.crit{border-left-color:#D64545;background:var(--red-50)}
+.note13{border-left-width:6px;background:var(--bd-yt);color:var(--ink)}
+
+/* number tiles: green numbers on a yellow edge */
+.mc-kpi,.wk-stats div,.kp13>div,.eg13 .eb13.num{border-top:4px solid var(--bd-y)}
+.mc-kpi b,.wk-stats b,.kp13 b,.eg13 .eb13.num b{color:var(--bd-g);font-size:30px}
+.mc-kpi.r b{color:var(--red)}.mc-kpi.a b{color:#B7791F}
+:root[data-theme="dark"] .mc-kpi b,:root[data-theme="dark"] .wk-stats b,:root[data-theme="dark"] .kp13 b,:root[data-theme="dark"] .mp-ml b,:root[data-theme="dark"] .eb13:not(.num) b{color:#8FD3A8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mc-kpi b,:root:not([data-theme="light"]) .wk-stats b,:root:not([data-theme="light"]) .kp13 b,:root:not([data-theme="light"]) .mp-ml b,:root:not([data-theme="light"]) .eb13:not(.num) b{color:#8FD3A8}}
+
+/* mentee page tabs: the chosen tab is a dark-green pill */
+.mc-tabs{gap:4px;border-bottom:0;padding:4px;background:var(--surface);border:1px solid var(--pl-line);border-radius:14px;box-shadow:var(--pl-card-sh);margin-bottom:6px}
+.mc-tabs button{border-radius:10px;margin:0;border-bottom:0;min-height:40px;padding:8px 14px;font-size:14.5px}
+.mc-tabs button[aria-selected="true"]{background:var(--bd-g);color:#fff}
+/* other tab bars and segment buttons: the same chosen look */
+.seg13 button[aria-pressed="true"],.tabs button[aria-selected="true"]{background:var(--bd-g);color:#fff}
+/* step rails on the older pages (Learn: six steps; Learn to observe: how an FO works): yellow numbers, green titles */
+.jrail .jdot{background:var(--bd-y)!important;color:#2A2300!important;border-color:var(--bd-y)!important;font-weight:800}
+.jrail .jstep.done .jdot{background:var(--bd-g)!important;color:#fff!important;border-color:var(--bd-g)!important}
+.jrail .jcard{border-top:4px solid var(--bd-y)}
+.jrail .jcard b{color:var(--bd-g)}
+.flow13>div{border-top:4px solid var(--bd-y)}
+.flow13 b{background:var(--bd-y);border-color:var(--bd-y);color:#2A2300;font-weight:800}
+/* toolkit and resource cards: a green title */
+.card h3,.card .t b{color:var(--bd-g)}
+:root[data-theme="dark"] .card h3,:root[data-theme="dark"] .jrail .jcard b{color:#8FD3A8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card h3,:root:not([data-theme="light"]) .jrail .jcard b{color:#8FD3A8}}
+.mf4 .mf-dot{background:var(--bd-y);border-color:var(--bd-y);color:#2A2300;font-weight:800}.mf4-top b{color:var(--bd-g);font-size:16px}
+
+:root{--hub-css:"7cb36a3058"}
 </style>
 </head>
 <body>
