@@ -3248,7 +3248,46 @@ body{font-size:15px;line-height:1.55}
 .pfq-b.on span{color:inherit;opacity:.9}
 .cp-sec{display:flex;flex-direction:column;gap:12px;margin-top:8px}
 
-:root{--hub-css:"23e02b1639"}
+/* ---------- L&D: ST progress, View as, feedback review (14 Dec) ---------- */
+.tg13.rd{background:var(--red-50);color:var(--red);border-color:transparent}
+.ld-tools{display:grid;gap:12px}
+.ld-find{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}.ld-find .f{margin:0}
+.ld-count{margin:4px 2px 10px}
+.ld-list{display:grid;gap:10px}
+.ld-row{display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(0,2.6fr) auto;gap:14px 18px;align-items:center;background:var(--surface);border:1px solid var(--pl-line,var(--line));border-left:6px solid var(--line-2);border-radius:16px;padding:14px 16px}
+.ld-row.ld-review{border-left-color:var(--y13)}.ld-row.ld-todo{border-left-color:#F7DE8A}.ld-row.ld-redo{border-left-color:var(--red)}.ld-row.ld-ok{border-left-color:var(--g13)}
+.ld-who b{display:block;font-size:16px;line-height:1.25}.ld-sub{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.ld-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.ld-tags:empty{display:none}
+.ld-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+.ld-facts dt{font-size:11.5px;font-weight:700;color:var(--ink-3);margin:0 0 2px}.ld-facts dd{margin:0;font-size:13.5px;font-weight:600;line-height:1.35}
+.ld-small{font-size:12px;font-weight:500;color:var(--ink-3)}.ld-late{color:var(--red)}
+.ld-act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.ld-act .btn13 svg{width:16px;height:16px}
+@media (max-width:1100px){.ld-row{grid-template-columns:1fr}.ld-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ld-act{justify-content:flex-start}}
+@media (max-width:520px){.ld-find{grid-template-columns:1fr}}
+/* the View as bar: impossible to miss, always says it is read only */
+#ldva{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--g13);color:#fff;box-shadow:0 8px 22px -14px rgba(0,0,0,.5)}
+#ldva .ldva-i{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--y13);color:#1D4F35;align-items:center;justify-content:center;flex:none}#ldva .ldva-i svg{width:18px;height:18px}
+#ldva .ldva-t{flex:1 1 220px;font-size:14px;line-height:1.4}#ldva b{color:var(--y13)}#ldva .ldva-ro{opacity:.9}
+#ldva .ldva-x{border:0;border-radius:999px;background:var(--y13);color:#1D4F35;font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;cursor:pointer}
+#ldva .ldva-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* feedback review */
+.ld-rv{display:grid;gap:14px}
+.ld-rv-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--g13-t);border-radius:14px;padding:12px 14px}
+.ld-rv-top b{display:block;font-size:16px}.ld-rv-top .small{display:block}
+.ld-rv-chk ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.ld-rv-chk li{font-size:14px}.ld-rv-chk li.n{color:var(--ink-3)}.ld-rv-chk li.y{font-weight:600}
+.ld-rv-note p{margin:4px 0 0;background:var(--surface-3);border-radius:10px;padding:8px 10px;font-size:14px}
+.ld-old summary{cursor:pointer;font-weight:600;font-size:13.5px}.ld-old ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+/* what the ST sees: L&D's feedback */
+.fb-fbk{border-left:5px solid var(--y13);background:var(--y13-t);border-radius:10px;padding:10px 14px;margin:10px 0}
+.fb-fbk b{font-size:13px}.fb-fbk p{margin:4px 0 0;font-size:14.5px;line-height:1.5}
+.fb-done.fb-redo{border-left:6px solid var(--red)}.fb-done.fb-ok{border-left:6px solid var(--g13)}
+.fb-done .ey13 .st13{margin-left:6px;vertical-align:1px}
+.nh-home .fb-note{margin:4px 0 10px;font-style:italic}
+.ld-tiles .eg13{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.ld-tiles .eg13{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.si13 .tg13.rd{flex:none;width:auto;margin-left:auto}
+
+:root{--hub-css:"bd8eb070af"}
 </style>
 </head>
 <body>
@@ -3343,7 +3382,9 @@ window.addEventListener('error', function(e){ try{ var v=document.getElementById
   var permissions = { state: function(){ return Promise.resolve("granted"); }, request: function(){ return Promise.resolve({}); }, manage: function(){ return Promise.resolve(); } };
   /* e-mail notices for training requests: sent by the server with the free MailApp quota */
   var notify = { training: function(id){ return run("notifyTraining", String(id)); }, trainingStatus: function(uid,id){ return run("notifyTrainingStatus", String(uid), String(id)); }, ask: function(id){ return run("notifyAsk", String(id)); }, plan: function(p){ return run("emailPlan", p); }, mentee: function(d){ return run("emailMentee", d); }, menteeHint: function(n,c){ return run("menteeEmailHint", String(n||""), String(c||"")); }, askStatus: function(uid,id){ return run("notifyAskStatus", String(uid), String(id)); }, fbTask: function(d){ return run("submitFeedbackTask", d); }, track: function(d){ return run("notifyTrack", d); }, weekly: function(d){ return run("emailWeekly", d); } };
-  var caps = { db:db, user:user, mcp:mcp, downloads:downloads, permissions:permissions, notify:notify };
+  /* L&D only (the server refuses anyone else): every ST's progress, view as an ST (read only), review the feedback video */
+  var ldAdmin = { sts: function(){ return run("adminSTs"); }, viewAs: function(e){ return run("adminViewAs", String(e||"")); }, review: function(uid,id,s,note){ return run("reviewFeedbackTask", String(uid), String(id), String(s), String(note||"")); } };
+  var caps = { db:db, user:user, mcp:mcp, downloads:downloads, permissions:permissions, notify:notify, ldAdmin:ldAdmin };
   window.claude = { use: function(name){ return Promise.resolve(caps[name]||null); } };
 
 
