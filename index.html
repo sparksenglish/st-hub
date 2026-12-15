@@ -3288,7 +3288,48 @@ body{font-size:15px;line-height:1.55}
 .si13 .tg13.rd{flex:none;width:auto;margin-left:auto}
 .ld-acc{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-3)}.ld-acc .st13{margin-right:4px}
 
-:root{--hub-css:"b253efafac"}
+/* ---------- Classroom & parents switch, parents section, Profile & sheets (15 Dec) ---------- */
+#view{min-width:0;overflow-wrap:break-word}#view select{max-width:100%}   /* long sheet names never push the page sideways */
+.cp-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 4px}
+.cp-sw button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;cursor:pointer;border:2px solid var(--pl-line);background:var(--surface);border-radius:16px;padding:12px 16px;color:var(--ink)}
+.cp-sw button b{font-size:17px}.cp-sw button .tiny{color:var(--ink-3)}
+.cp-sw button[aria-selected="true"]{background:var(--bd-g);border-color:var(--bd-g);color:#fff}
+.cp-sw button[aria-selected="true"] .ey13{color:var(--bd-y)}.cp-sw button[aria-selected="true"] .tiny{color:#DCEBE1}
+.cp-sw button:focus-visible{outline:3px solid var(--bd-y);outline-offset:2px}
+.sech13.sub{margin-top:18px}
+.pfd-intro{margin:6px 0 4px}
+.pfd-evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:16px}
+.pfd-ev{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--pl-line);border-top:5px solid #D6DBD7;border-radius:14px;padding:12px 14px}
+.pfd-ev.l3{border-top-color:#2E9E5B}.pfd-ev.l2{border-top-color:var(--bd-y)}.pfd-ev.l1{border-top-color:#C93A3A}
+.pfd-evh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pfd-evh b{font-size:15px}
+.pfd-ev .tiny{flex:1;margin:0}.pfd-ev .btn13{align-self:flex-start}
+.pfd{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.pfd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.pfd-h h3{margin:2px 0 0}
+.pfd-g{flex-wrap:wrap}.pfd-g i{font-style:normal;font-size:12px;opacity:.8;margin-left:2px}
+.pfd-d{margin:0}
+.pfd-list{display:flex;flex-direction:column;border-top:1px solid var(--pl-line)}
+.pfd-it{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid var(--pl-line);border-left:4px solid transparent;transition:background .4s}
+.pfd-it.r3{border-left-color:#2E9E5B}.pfd-it.r2{border-left-color:var(--bd-y)}.pfd-it.r1{border-left-color:#C93A3A}
+.pfd-it.pfd-saved{background:var(--g13-t)}
+.pfd-itt{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px;padding-left:6px;font-size:14.5px}
+.pfd-ok{font-size:12px;font-weight:700;color:#1F6B3A}
+.pfd-seg{flex:none;max-width:100%}
+.pfd-sum{background:var(--pl-inset);border:1px solid var(--pl-line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pfd-sum p{margin:0}.pfd-n{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pf2{display:flex;flex-direction:column;gap:12px;border-top:5px solid var(--bd-g)}
+.pf2-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.pf2-h h2{margin:2px 0 0;font-size:22px}
+.pf2-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:0}
+.pf2-dl>div{background:var(--pl-inset);border-radius:12px;padding:10px 12px}.pf2-dl dt{font-size:12px;font-weight:700;color:var(--ink-3)}.pf2-dl dd{margin:2px 0 0;font-weight:600;font-size:15px}
+.pf2-notes p{margin:4px 0 0;font-size:14.5px;line-height:1.5}
+.pf2-obs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.pf2-o{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--pl-line);border-radius:14px;padding:10px 12px}
+.pf2-t{flex:none;min-width:48px;text-align:center;border-radius:10px;padding:6px 8px;font-size:12.5px;font-weight:800;background:var(--bd-g);color:var(--bd-y)}.pf2-t.t-ptm,.pf2-t.t-mpt{background:var(--bd-y);color:#1D4F35}
+.pf2-ot{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px}.pf2-ot b{font-size:14.5px}
+.pf2-end{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px dashed var(--pl-line)}
+.btn13.rd{background:#C93A3A;border-color:#C93A3A;color:#fff}
+@media (max-width:520px){.pfd-evs{grid-template-columns:repeat(2,minmax(0,1fr))}.pfd-ev .btn13{width:100%;justify-content:center}.cp-sw button{padding:10px 12px}.cp-sw button b{font-size:15px}.pfd-seg{width:100%}.pfd-seg button{flex:1}}
+
+:root{--hub-css:"65025b7abf"}
 </style>
 </head>
 <body>
