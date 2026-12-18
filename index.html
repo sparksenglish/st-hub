@@ -2212,6 +2212,13 @@ body.noside13 .side13{display:none}
 .lv-ans{color:var(--ink-2)}
 @media (max-width:760px){.lv-ov.run .lv-secs{display:none}.lv-ov.run{padding:8px 14px}.lv-ov.run > div:first-child b{font-size:20px}}
 @media (hover:none){.lv-kb{display:none}}
+/* notes suggest the score (17 Dec) */
+.lv-auto{display:inline-block;width:fit-content;align-self:flex-start;margin:2px 0 0 6px;padding:1px 8px;border-radius:999px;background:#EEF4EF;color:#1D4F35;font-size:12px;font-weight:600}
+.lv-src{margin:4px 0 6px;font-size:13px;color:#3F5247}
+.lv-gs2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:#3F5247;background:#FFF8E1;border-radius:10px;padding:6px 10px}
+.lv-gs2 b{color:#17251C}
+.lv-gsc{border:2px solid #1D4F35}
+.lv-gsc h3{margin:0}
 
 /* ---------- v17 Teacher list · Request training ---------- */
 .tm16{display:flex;flex-direction:column}
@@ -3399,7 +3406,7 @@ body{font-size:15px;line-height:1.55}
 .ld-as-b button.on{background:#1D4F35;color:#F2C21B}
 .ld-as-b button:focus-visible{outline:3px solid #F2C21B;outline-offset:2px}
 
-:root{--hub-css:"6d3427c360"}
+:root{--hub-css:"db4feb42c0"}
 </style>
 </head>
 <body>
@@ -3493,7 +3500,7 @@ window.addEventListener('error', function(e){ try{ var v=document.getElementById
     setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 4000); res({saved:true}); }catch(e){ rej({code:"cancelled"}); } }); } };
   var permissions = { state: function(){ return Promise.resolve("granted"); }, request: function(){ return Promise.resolve({}); }, manage: function(){ return Promise.resolve(); } };
   /* e-mail notices for training requests: sent by the server with the free MailApp quota */
-  var notify = { training: function(id){ return run("notifyTraining", String(id)); }, trainingStatus: function(uid,id){ return run("notifyTrainingStatus", String(uid), String(id)); }, ask: function(id){ return run("notifyAsk", String(id)); }, plan: function(p){ return run("emailPlan", p); }, mentee: function(d){ return run("emailMentee", d); }, menteeHint: function(n,c){ return run("menteeEmailHint", String(n||""), String(c||"")); }, askStatus: function(uid,id){ return run("notifyAskStatus", String(uid), String(id)); }, fbTask: function(d){ return run("submitFeedbackTask", d); }, track: function(d){ return run("notifyTrack", d); }, weekly: function(d){ return run("emailWeekly", d); } };
+  var notify = { training: function(id){ return run("notifyTraining", String(id)); }, trainingStatus: function(uid,id){ return run("notifyTrainingStatus", String(uid), String(id)); }, ask: function(id){ return run("notifyAsk", String(id)); }, plan: function(p){ return run("emailPlan", p); }, mentee: function(d){ return run("emailMentee", d); }, menteeHint: function(n,c){ return run("menteeEmailHint", String(n||""), String(c||"")); }, obsSheet: function(d){ return run("obsSheet", d); }, askStatus: function(uid,id){ return run("notifyAskStatus", String(uid), String(id)); }, fbTask: function(d){ return run("submitFeedbackTask", d); }, track: function(d){ return run("notifyTrack", d); }, weekly: function(d){ return run("emailWeekly", d); } };
   /* L&D only (the server refuses anyone else): every ST's progress, view as an ST (read only), review the feedback video */
   var ldAdmin = { sts: function(){ return run("adminSTs"); }, viewAs: function(e){ return run("adminViewAs", String(e||"")); }, review: function(uid,id,s,note){ return run("reviewFeedbackTask", String(uid), String(id), String(s), String(note||"")); } };
   var caps = { db:db, user:user, mcp:mcp, downloads:downloads, permissions:permissions, notify:notify, ldAdmin:ldAdmin };
